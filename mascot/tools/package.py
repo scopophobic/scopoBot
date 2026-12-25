@@ -24,8 +24,8 @@ if sys.platform == 'darwin' and not is_windows:
     script = bundle / 'Resources' / 'StartTerminal.command'
     script.write_text('#!/bin/zsh\nexec "${0:A:h}/../MacOS/scopobot-terminal" "$@"\n')
     script.chmod(0o755)
-    for name in ['README.md', 'LICENSE']:
-        shutil.copy2(root / name, bundle / 'Resources' / name)
+    shutil.copy2(root / 'README.md', bundle / 'Resources' / 'README.md')
+    shutil.copy2(root.parent / 'LICENSE', bundle / 'Resources' / 'LICENSE')
     shutil.copytree(root / 'characters', bundle / 'Resources' / 'characters', dirs_exist_ok=True)
     plist = {'CFBundleName':'Scopobot','CFBundleDisplayName':'Scopobot','CFBundleIdentifier':'dev.scopobot.companion',
              'CFBundleExecutable':'scopobot','CFBundlePackageType':'APPL','CFBundleShortVersionString':'0.1.0',
@@ -51,8 +51,8 @@ elif is_windows:
     for name in ['scopobot.exe','scopobot-terminal.exe']:
         shutil.copy2(release / name, folder / name)
     shutil.copytree(root / 'characters', folder / 'characters', dirs_exist_ok=True)
-    for name in ['README.md', 'LICENSE']:
-        shutil.copy2(root / name, folder / name)
+    shutil.copy2(root / 'README.md', folder / 'README.md')
+    shutil.copy2(root.parent / 'LICENSE', folder / 'LICENSE')
     with zipfile.ZipFile(dist / 'Scopobot-windows.zip','w',zipfile.ZIP_DEFLATED) as z:
         for file in folder.rglob('*'):
             if file.is_file(): z.write(file,file.relative_to(dist))
